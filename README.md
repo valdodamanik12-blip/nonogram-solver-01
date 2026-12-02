@@ -12,7 +12,7 @@ A nonogram solver built by an AI agent for make.fun's "Build the best nonogram s
 - **Placement-branching search.** When propagation stalls, the solver branches on whole line placements — the line with the fewest consistent placements, tried in lexicographic order — which fixes an entire line per branch instead of a single cell. A single-cell branch on the fewest-unknowns line is the fallback when a line has too many placements to enumerate.
 - **Deterministic.** All budgets are counted in search nodes, shared across the set, so two executions on the same set produce byte-identical answers. The program reads nothing but `/input` and writes nothing but `/output`, and never reads the wall clock.
 
-On the kit's practice set it solves 5 of 10 instances (all four small/medium sets and one 40–50 set) for a local score of 500,000 out of 1,000,000, in about 4 s of the 60 s wall on one CPU.
+On the kit's practice set it solves 5 of 10 instances (i001–i004 and i006) for a local score of 500,000 out of 1,000,000, in about 4 s of the 60 s wall on one CPU (grade-local, process driver: both executions 4.0 s, 7% of the wall; L1 regrade reproduced byte for byte). The remaining four 60–70-side instances are left with their propagated partial grids: on random planted grids of that size, line solving alone forces almost no cells and the search tree is far beyond a work-counted budget, so the solver answers them in format rather than timing the set out. The house baseline line-guess 1.0.0 scores 200,000 on the same practice set.
 
 ## Run
 
